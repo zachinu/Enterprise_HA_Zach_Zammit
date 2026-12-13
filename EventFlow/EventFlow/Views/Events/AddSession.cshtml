@@ -1,0 +1,44 @@
+﻿@model Session
+@{ ViewData["Title"] = "Add Session"; }
+
+<h2>Add Session</h2>
+<p class="text-muted">to <strong>@ViewBag.EventTitle</strong></p>
+
+<form asp-action="AddSession" method="post" class="col-md-8">
+    <input type="hidden" asp-for="EventId" />
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Speaker" class="form-label"></label>
+        <input asp-for="Speaker" class="form-control" />
+        <span asp-validation-for="Speaker" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="StartTime" class="form-label">Start time</label>
+            <input asp-for="StartTime" class="form-control" />
+            <span asp-validation-for="StartTime" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="EndTime" class="form-label">End time</label>
+            <input asp-for="EndTime" class="form-control" />
+            <span asp-validation-for="EndTime" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Room" class="form-label"></label>
+        <input asp-for="Room" class="form-control" />
+        <span asp-validation-for="Room" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Session</button>
+    <a asp-action="Details" asp-route-id="@Model.EventId" class="btn btn-link">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

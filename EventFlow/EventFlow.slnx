@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Common/Common.csproj" />
+  <Project Path="DataAccess/DataAccess.csproj" />
+  <Project Path="EventFlow/EventFlow.csproj" />
+</Solution>
